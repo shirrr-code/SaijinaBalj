@@ -2,18 +2,18 @@
 #include <functional>
 #include <cmath>
 
-// Функция для отрисовки графика
+// Г”ГіГ­ГЄГ¶ГЁГї Г¤Г«Гї Г®ГІГ°ГЁГ±Г®ГўГЄГЁ ГЈГ°Г ГґГЁГЄГ 
 void drawGraph(sf::RenderWindow& window, std::function<float(float)> func, float xMin, float xMax, float scaleX, float scaleY, sf::Color color) {
     sf::VertexArray graph(sf::LinesStrip);
 
     for (float x = xMin; x <= xMax; x += 0.1f) {
-        float y = func(x); // Вычисление значения функции
+        float y = func(x); // Г‚Г»Г·ГЁГ±Г«ГҐГ­ГЁГҐ Г§Г­Г Г·ГҐГ­ГЁГї ГґГіГ­ГЄГ¶ГЁГЁ
 
-        // Преобразование координат в экранные
+        // ГЏГ°ГҐГ®ГЎГ°Г Г§Г®ГўГ Г­ГЁГҐ ГЄГ®Г®Г°Г¤ГЁГ­Г ГІ Гў ГЅГЄГ°Г Г­Г­Г»ГҐ
         float screenX = 400 + x * scaleX;
         float screenY = 300 - y * scaleY;
 
-        // Добавление точки в массив вершин
+        // Г„Г®ГЎГ ГўГ«ГҐГ­ГЁГҐ ГІГ®Г·ГЄГЁ Гў Г¬Г Г±Г±ГЁГў ГўГҐГ°ГёГЁГ­
         graph.append(sf::Vertex(sf::Vector2f(screenX, screenY), color));
     }
 
@@ -21,28 +21,28 @@ void drawGraph(sf::RenderWindow& window, std::function<float(float)> func, float
 }
 
 int main() {
-    // Создание окна
+    // Г‘Г®Г§Г¤Г Г­ГЁГҐ Г®ГЄГ­Г 
     sf::RenderWindow window(sf::VideoMode(800, 600), "Lab 2");
 
-    // Пользовательская точка
-    sf::CircleShape userPoint(5); // Радиус 5 пикселей
+    // ГЏГ®Г«ГјГ§Г®ГўГ ГІГҐГ«ГјГ±ГЄГ Гї ГІГ®Г·ГЄГ 
+    sf::CircleShape userPoint(5); // ГђГ Г¤ГЁГіГ± 5 ГЇГЁГЄГ±ГҐГ«ГҐГ©
     userPoint.setFillColor(sf::Color::Red);
     bool userPointExists = false;
 
-    // 1 _ Загрузка шрифта
+    // 1 _ Г‡Г ГЈГ°ГіГ§ГЄГ  ГёГ°ГЁГґГІГ 
     sf::Font font;
-    if (!font.loadFromFile("C:/Windows/Fonts/arial.ttf")) {
-        return -1; // если шрифт не загрузился - выходим
+    if (!font.loadFromFile("arial.ttf")) {
+        return -1; // ГҐГ±Г«ГЁ ГёГ°ГЁГґГІ Г­ГҐ Г§Г ГЈГ°ГіГ§ГЁГ«Г±Гї - ГўГ»ГµГ®Г¤ГЁГ¬
     }
 
-    // 2 _ Текст для координат точки
+    // 2 _ Г’ГҐГЄГ±ГІ Г¤Г«Гї ГЄГ®Г®Г°Г¤ГЁГ­Г ГІ ГІГ®Г·ГЄГЁ
     sf::Text coordinatesText;
     coordinatesText.setFont(font);
     coordinatesText.setCharacterSize(20);
     coordinatesText.setPosition(10, 10);
     coordinatesText.setFillColor(sf::Color::White);
 
-    // Оси X и Y
+    // ГЋГ±ГЁ X ГЁ Y
     sf::VertexArray xAxis(sf::Lines, 2);
     xAxis[0].position = sf::Vector2f(50, 300);
     xAxis[0].color = sf::Color::White;
@@ -61,22 +61,22 @@ int main() {
             if (event.type == sf::Event::Closed)
                 window.close();
 
-            // Проверка клика мышью
+            // ГЏГ°Г®ГўГҐГ°ГЄГ  ГЄГ«ГЁГЄГ  Г¬Г»ГёГјГѕ
             if (event.type == sf::Event::MouseButtonPressed) {
                 if (event.mouseButton.button == sf::Mouse::Left) {
-                    // Получение позиции клика
+                    // ГЏГ®Г«ГіГ·ГҐГ­ГЁГҐ ГЇГ®Г§ГЁГ¶ГЁГЁ ГЄГ«ГЁГЄГ 
                     sf::Vector2i mousePos = sf::Mouse::getPosition(window);
 
-                    // Перевод экранных координат в "математические" (масштаб 30 по обеим осям)
+                    // ГЏГҐГ°ГҐГўГ®Г¤ ГЅГЄГ°Г Г­Г­Г»Гµ ГЄГ®Г®Г°Г¤ГЁГ­Г ГІ Гў "Г¬Г ГІГҐГ¬Г ГІГЁГ·ГҐГ±ГЄГЁГҐ" (Г¬Г Г±ГёГІГ ГЎ 30 ГЇГ® Г®ГЎГҐГЁГ¬ Г®Г±ГїГ¬)
                     float mathX = (mousePos.x - 400) / 30.0f;
                     float mathY = -(mousePos.y - 300) / 30.0f;
 
-                    // Установка новой пользовательской точки
+                    // Г“Г±ГІГ Г­Г®ГўГЄГ  Г­Г®ГўГ®Г© ГЇГ®Г«ГјГ§Г®ГўГ ГІГҐГ«ГјГ±ГЄГ®Г© ГІГ®Г·ГЄГЁ
                     userPoint.setPosition(mousePos.x - userPoint.getRadius(), mousePos.y - userPoint.getRadius());
                     userPointExists = true;
 
                     std::string zone = "Border";
-                    float yLine = mathX + 2; // значение прямой y = x + 2 в этой точке
+                    float yLine = mathX + 2; // Г§Г­Г Г·ГҐГ­ГЁГҐ ГЇГ°ГїГ¬Г®Г© y = x + 2 Гў ГЅГІГ®Г© ГІГ®Г·ГЄГҐ
 
                     if (mathY > 2 && mathY > yLine) {
                         zone = "1";
@@ -91,27 +91,27 @@ int main() {
                         zone = "4";
                     }
 
-                    // Обновление текста
+                    // ГЋГЎГ­Г®ГўГ«ГҐГ­ГЁГҐ ГІГҐГЄГ±ГІГ 
                     coordinatesText.setString("Coordinates: (" + std::to_string(mathX) + ", "
                         + std::to_string(mathY) + ")  Zone: " + zone);
                 }
             }
         }
 
-        // 4 _ Очистка экрана
+        // 4 _ ГЋГ·ГЁГ±ГІГЄГ  ГЅГЄГ°Г Г­Г 
         window.clear(sf::Color::Black);
 
-        // Отрисовка осей
+        // ГЋГІГ°ГЁГ±Г®ГўГЄГ  Г®Г±ГҐГ©
         window.draw(xAxis);
         window.draw(yAxis);
 
-        // 5 _ График y1 = x + 2
+        // 5 _ ГѓГ°Г ГґГЁГЄ y1 = x + 2
         drawGraph(window, [](float x) { return x + 2; }, -10, 10, 30, 30, sf::Color::Red);
 
-        // 5 _ График y2 = 2
+        // 5 _ ГѓГ°Г ГґГЁГЄ y2 = 2
         drawGraph(window, [](float x) { return 2.0f; }, -10, 10, 30, 30, sf::Color::Blue);
 
-        // Отрисовка пользовательской точки
+        // ГЋГІГ°ГЁГ±Г®ГўГЄГ  ГЇГ®Г«ГјГ§Г®ГўГ ГІГҐГ«ГјГ±ГЄГ®Г© ГІГ®Г·ГЄГЁ
         if (userPointExists) {
             window.draw(userPoint);
             window.draw(coordinatesText);
