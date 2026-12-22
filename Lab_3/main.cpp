@@ -5,6 +5,7 @@ int main() {
 
     const int cellSize = 40;
     const int gridSize = 10;
+    const int half = gridSize / 2;
 
     sf::RectangleShape cells[gridSize][gridSize];
 
@@ -12,15 +13,15 @@ int main() {
     {
         for (int j = 0; j < gridSize; ++j)
         {
-            cells[i][j].setSize(sf::Vector2f(cellSize - 2, cellSize - 2)); 
-            cells[i][j].setPosition(i * cellSize, j * cellSize); 
+            cells[i][j].setSize(sf::Vector2f(cellSize - 2, cellSize - 2));
+            cells[i][j].setPosition(i * cellSize, j * cellSize);
 
-            if (i + j < 5)
-                cells[i][j].setFillColor(sf::Color::Green);  
+            if (i + j < half)
+                cells[i][j].setFillColor(sf::Color::Green);
             else
-                cells[i][j].setFillColor(sf::Color::White);  
+                cells[i][j].setFillColor(sf::Color::White);
 
-            cells[i][j].setOutlineColor(sf::Color::Black);   
+            cells[i][j].setOutlineColor(sf::Color::Black);
             cells[i][j].setOutlineThickness(1);
         }
     }
