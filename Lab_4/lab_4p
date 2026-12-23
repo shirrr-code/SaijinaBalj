@@ -1,0 +1,42 @@
+a = []
+prod_a = 1
+for i in range(5):
+    x = int(input())
+    a.append(x)
+    prod_a = prod_a * x
+
+b = []
+prod_b = 1
+for i in range(4):
+    x = int(input())
+    b.append(x)
+    prod_b = prod_b * x
+
+if prod_a <= prod_b:
+    print(a)
+    print(b)
+else:
+    print(b)
+    print(a)
+
+# a = set()
+# n = int(input())
+# for i in range(n):
+#     x = int(input())
+#     a.add(x)
+#
+# b = set()
+# m = int(input())
+# for i in range(m):
+#     x = int(input())
+#     b.add(x)
+#
+# c = set()
+# for x in a:
+#     if x in b and x % 3 == 0:
+#         c.add(x)
+#
+# if len(c) == 0:
+#     print("Пустое множество")
+# else:
+#     print(sorted(c))
